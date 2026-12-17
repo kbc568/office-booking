@@ -1,0 +1,89 @@
+.nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0;
+}
+.board {
+  overflow-x: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 120px repeat(18, minmax(36px, 1fr));
+  align-items: center;
+  min-width: 768px;
+  min-height: 52px;
+  border-bottom: 1px solid #eee;
+}
+.row:last-child {
+  border-bottom: 0;
+}
+.row > * {
+  grid-row: 1;
+}
+.name {
+  grid-column: 1;
+  padding-left: 12px;
+  font-weight: 600;
+}
+.hour {
+  font-size: 12px;
+  color: #666;
+}
+.mine,
+.other {
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.mine {
+  background: #2563eb;
+  color: #fff;
+}
+.other {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.slot {
+  height: 100%;
+  min-height: 51px;
+  border: 0;
+  border-left: 1px solid rgb(128 128 128 / 25%);
+  background: transparent;
+  cursor: pointer;
+}
+.slot:hover,
+.slot:focus-visible {
+  background: rgb(37 99 235 / 25%);
+}
+.dialog {
+  margin: auto;
+  padding: 24px;
+  border: 1px solid #8888;
+  border-radius: 12px;
+}
+.dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+.form {
+  display: grid;
+  gap: 16px;
+  min-width: 260px;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.cancelForm .mine {
+  width: 100%;
+  border: 0;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}

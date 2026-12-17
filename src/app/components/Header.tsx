@@ -6,7 +6,8 @@ import { getCurrentUser } from "@/app/lib/data";
 export function Header() {
   return (
     <header style={{ display: "flex", gap: 12, marginBottom: 16 }}>
-      <Link href="/">자원</Link>
+      <Link href="/">예약 현황</Link>
+      <Link href="/my">내 예약</Link>
       <Suspense fallback={<span>...</span>}>
         <UserMenu />
       </Suspense>

@@ -22,6 +22,9 @@ insert into resources (name, kind) values
   ('회의실 A', 'room'), ('회의실 B', 'room'), ('노트북', 'item'), ('빔프로젝터', 'item');
 
 
+-- =====================================================
+
+
 create policy "자원은 누구나 보기" on resources
 for select to anon, authenticated using (true);
 
@@ -34,3 +37,14 @@ for insert to authenticated with check (user_id = auth.uid());
 create policy "내 예약만 취소" on reservations
 for delete to authenticated using (user_id = auth.uid());
 -- update 정책은 일부러 없음
+
+
+
+-- =====================================================
+create extension if not exists btree_gist with schema extensions;
+
+alter table reservations add constraint reservations_no_overlap
+exclude using gist (
+  resource_id with =,
+  tstzrange(starts_at, ends_at) with &&
+);
