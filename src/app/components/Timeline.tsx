@@ -3,6 +3,7 @@ import { getCurrentUser, getReservations, getResources } from "@/app/lib/data";
 import {
   addDays,
   CLOSE,
+  formatDay,
   getFreeSlots,
   isPast,
   OPEN,
@@ -31,14 +32,43 @@ export async function Timeline({
 
   return (
     <>
-      <nav className={styles.nav}>
-        <Link href={`/?date=${addDays(date, -1)}`}>이전</Link>
-        <strong>{date}</strong>
-        <Link href={`/?date=${addDays(date, 1)}`}>다음</Link>
-      </nav>
-      {!user && <p>로그인하면 예약 현황이 보입니다.</p>}
+      <div className={styles.toolbar}>
+        <nav className={styles.days} aria-label="날짜 이동">
+          <Link
+            className="btn"
+            href={`/?date=${addDays(date, -1)}`}
+            aria-label="이전 날"
+          >
+            ‹
+          </Link>
+          <strong className={styles.date}>{formatDay(date)}</strong>
+          <Link
+            className="btn"
+            href={`/?date=${addDays(date, 1)}`}
+            aria-label="다음 날"
+          >
+            ›
+          </Link>
+          <Link className="btn" href="/">
+            오늘
+          </Link>
+        </nav>
+        <div className={styles.legend}>
+          <span>예약 가능</span>
+          <span className={styles.legendMine}>내 예약</span>
+          <span className={styles.legendOther}>예약됨</span>
+        </div>
+      </div>
+      {!user && (
+        <p className={styles.notice}>
+          <Link href="/login" className="link">
+            로그인
+          </Link>
+          하면 예약 현황을 보고 예약할 수 있습니다.
+        </p>
+      )}
       <div className={styles.board}>
-        <div className={styles.row}>
+        <div className={`${styles.row} ${styles.head}`}>
           {HOURS.map((h, i) => (
             <span
               key={h}
@@ -54,6 +84,7 @@ export async function Timeline({
           return (
             <div key={r.id} className={styles.row}>
               <span className={styles.name}>{r.name}</span>
+              <span className={styles.track} />
               {user && (
                 <SlotButtons
                   resource={r}

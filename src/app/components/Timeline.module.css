@@ -1,21 +1,67 @@
-.nav {
+/* 날짜 이동 + 색 설명 */
+.toolbar {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  margin: 16px 0;
+  gap: 12px;
+  margin: 24px 0 12px;
 }
+.days {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.date {
+  min-width: 132px;
+  font-size: 17px;
+  text-align: center;
+}
+.legend {
+  display: flex;
+  gap: 16px;
+  color: var(--text-sub);
+  font-size: 13px;
+}
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  vertical-align: -1px;
+}
+.legend .legendMine::before {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.legend .legendOther::before {
+  background: var(--line);
+}
+.notice {
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+}
+
+/* 타임라인 표 */
 .board {
   overflow-x: auto;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 .row {
   display: grid;
-  grid-template-columns: 120px repeat(18, minmax(36px, 1fr));
+  grid-template-columns: 148px repeat(18, minmax(36px, 1fr));
   align-items: center;
-  min-width: 768px;
-  min-height: 52px;
-  border-bottom: 1px solid #eee;
+  min-width: 796px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
 }
 .row:last-child {
   border-bottom: 0;
@@ -23,67 +69,100 @@
 .row > * {
   grid-row: 1;
 }
-.name {
-  grid-column: 1;
-  padding-left: 12px;
-  font-weight: 600;
+.head {
+  min-height: 36px;
+  background: var(--surface-2);
 }
 .hour {
-  font-size: 12px;
-  color: #666;
-}
-.mine,
-.other {
-  padding: 8px;
-  border-radius: 6px;
+  padding-left: 6px;
+  color: var(--text-sub);
   font-size: 12px;
 }
-.mine {
-  background: #2563eb;
-  color: #fff;
+.name {
+  grid-column: 1;
+  padding-left: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
 }
-.other {
-  background: #e5e7eb;
-  color: #374151;
+/* 1시간마다 세로선: 칸 9개짜리 배경 무늬 */
+.track {
+  grid-column: 2 / -1;
+  align-self: stretch;
+  background: linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 /
+    calc(100% / 9) 100%;
 }
 
+/* 빈칸과 예약 막대 */
 .slot {
-  height: 100%;
-  min-height: 51px;
+  align-self: stretch;
   border: 0;
-  border-left: 1px solid rgb(128 128 128 / 25%);
   background: transparent;
   cursor: pointer;
 }
 .slot:hover,
 .slot:focus-visible {
-  background: rgb(37 99 235 / 25%);
+  background: var(--primary-soft);
 }
+.mine,
+.other {
+  height: 36px;
+  margin: 0 2px;
+  padding: 0 5px;
+  overflow: hidden;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 36px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mine {
+  background: var(--primary);
+  color: #fff;
+}
+.other {
+  background: var(--line);
+  color: var(--text-sub);
+}
+.cancelForm {
+  min-width: 0;
+}
+.cancelForm .mine {
+  display: block;
+  width: calc(100% - 4px);
+  border: 0;
+  cursor: pointer;
+}
+.cancelForm .mine:hover {
+  background: var(--primary-hover);
+}
+
+/* 예약 창 */
 .dialog {
+  width: min(360px, calc(100vw - 32px));
   margin: auto;
   padding: 24px;
-  border: 1px solid #8888;
+  border: 1px solid var(--line);
   border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
 }
 .dialog::backdrop {
-  background: rgb(0 0 0 / 50%);
+  background: rgb(0 0 0 / 45%);
 }
 .form {
   display: grid;
   gap: 16px;
-  min-width: 260px;
+}
+.form h2 {
+  font-size: 18px;
+  line-height: 1.4;
 }
 .actions {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-}
-
-.cancelForm .mine {
-  width: 100%;
-  border: 0;
-  text-align: left;
-  white-space: nowrap;
-  overflow: hidden;
-  cursor: pointer;
 }

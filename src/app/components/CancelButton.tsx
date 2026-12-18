@@ -6,7 +6,7 @@ import styles from "./Timeline.module.css";
 
 type Props = { id: number; gridColumn?: string; label?: string };
 
-export function CancelButton({ id, gridColumn, label = "내 예약 x" }: Props) {
+export function CancelButton({ id, gridColumn, label = "내 예약" }: Props) {
   const [state, formAction, pending] = useActionState(cancel, { message: "" });
 
   return (
@@ -19,7 +19,11 @@ export function CancelButton({ id, gridColumn, label = "내 예약 x" }: Props) 
       }}
     >
       <input type="hidden" name="id" value={id} />
-      <button type="submit" className={styles.mine} disabled={pending}>
+      <button
+        type="submit"
+        className={gridColumn ? styles.mine : "btn"}
+        disabled={pending}
+      >
         {pending ? "취소 중..." : state.message || label}
       </button>
     </form>

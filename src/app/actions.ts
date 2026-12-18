@@ -68,6 +68,8 @@ export async function reserve(
     };
   }
 
+  if (error) return { message: "예약하지 못했습니다. 다시 시도해 주세요." };
+
   refresh();
   return { message: "" };
 }

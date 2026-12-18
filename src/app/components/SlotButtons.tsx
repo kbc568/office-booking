@@ -2,7 +2,7 @@
 
 import { useActionState, useRef, useState } from "react";
 import { reserve } from "@/app/actions";
-import { slotLabel } from "@/app/lib/time";
+import { formatDay, slotLabel } from "@/app/lib/time";
 import type { FormState, Resource } from "@/app/types";
 import styles from "./Timeline.module.css";
 
@@ -73,15 +73,17 @@ function ReserveForm({ resource, date, selected, onClose }: FormProps) {
 
   return (
     <form action={formAction} className={styles.form}>
-      <h2>{resource.name}</h2>
-      <p>
-        {date} {slotLabel(selected.slot)}부터
-      </p>
+      <div>
+        <h2>{resource.name}</h2>
+        <p className="sub">
+          {formatDay(date)} {slotLabel(selected.slot)}부터
+        </p>
+      </div>
       <input type="hidden" name="date" value={date} />
       <input type="hidden" name="resourceId" value={resource.id} />
       <input type="hidden" name="slot" value={selected.slot} />
-      <label>
-        이용 시간{" "}
+      <label className="field">
+        이용 시간
         <select name="length">
           {LENGTHS.filter((l) => l.value <= selected.max).map((l) => (
             <option key={l.value} value={l.value}>
@@ -90,12 +92,16 @@ function ReserveForm({ resource, date, selected, onClose }: FormProps) {
           ))}
         </select>
       </label>
-      {state.message && <p role="alert">{state.message}</p>}
+      {state.message && (
+        <p role="alert" className="error">
+          {state.message}
+        </p>
+      )}
       <div className={styles.actions}>
-        <button type="button" onClick={onClose}>
+        <button type="button" className="btn" onClick={onClose}>
           닫기
         </button>
-        <button type="submit" disabled={pending}>
+        <button type="submit" className="btn btn-primary" disabled={pending}>
           {pending ? "예약 중..." : "예약하기"}
         </button>
       </div>

@@ -76,6 +76,10 @@ const timeFormat = new Intl.DateTimeFormat("ko-KR", {
   hourCycle: "h23",
 });
 
+export function formatDay(date: string) {
+  return dayFormat.format(new Date(`${date}T00:00:00+09:00`));
+}
+
 export function formatRange(startsAt: string, endsAt: string) {
   const start = new Date(startsAt);
   return `${dayFormat.format(start)} ${timeFormat.format(start)}~${timeFormat.format(new Date(endsAt))}`;

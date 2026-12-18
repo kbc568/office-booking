@@ -16,7 +16,7 @@ export default function MyPage() {
   return (
     <main>
       <h1>내 예약</h1>
-      <Suspense fallback={<p>내 예약을 불러오는 중...</p>}>
+      <Suspense fallback={<p className="sub">내 예약을 불러오는 중...</p>}>
         <MyReservations />
       </Suspense>
     </main>
@@ -27,8 +27,11 @@ async function MyReservations() {
   const user = await getCurrentUser();
   if (!user)
     return (
-      <p>
-        <Link href="/login">로그인</Link>하면 내 예약이 보입니다.
+      <p className={styles.empty}>
+        <Link href="/login" className="link">
+          로그인
+        </Link>
+        하면 내 예약이 보입니다.
       </p>
     );
 
@@ -36,7 +39,8 @@ async function MyReservations() {
     getResources(),
     getMyReservations(user.id),
   ]);
-  if (reservations.length === 0) return <p>앞으로의 예약이 없습니다.</p>;
+  if (reservations.length === 0)
+    return <p className={styles.empty}>앞으로의 예약이 없습니다.</p>;
 
   const names = new Map(resources.map((r) => [r.id, r.name]));
   return (
@@ -45,10 +49,10 @@ async function MyReservations() {
         <li key={v.id} className={styles.item}>
           <div>
             <strong>{names.get(v.resource_id)}</strong>
-            <p>{formatRange(v.starts_at, v.ends_at)}</p>
+            <p className="sub">{formatRange(v.starts_at, v.ends_at)}</p>
           </div>
           {isPast(v.starts_at) ? (
-            <span>이용 중</span>
+            <span className="sub">이용 중</span>
           ) : (
             <CancelButton id={v.id} label="취소" />
           )}
