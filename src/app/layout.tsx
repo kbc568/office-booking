@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
 import { Header } from "./components/Header";
+import { themeScript } from "./lib/theme";
 
 const notoSansKr = Noto_Sans_KR({
   variable: "--font-sans",
@@ -18,7 +19,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${notoSansKr.variable}`}>
+    <html
+      lang="ko"
+      className={`${notoSansKr.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <Header />
         <div className="container">{children}</div>

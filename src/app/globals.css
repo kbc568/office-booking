@@ -15,19 +15,18 @@
   --radius: 8px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #11141a;
-    --surface: #191d25;
-    --surface-2: #232934;
-    --text: #e8ebf0;
-    --text-sub: #a3acba;
-    --line: #303743;
-    --primary-text: #93b8ff;
-    --primary-soft: #24385f;
-    --danger: #ff8a80;
-  }
+/* data-theme은 lib/theme.ts가 <html>에 붙인다 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11141a;
+  --surface: #191d25;
+  --surface-2: #232934;
+  --text: #e8ebf0;
+  --text-sub: #a3acba;
+  --line: #303743;
+  --primary-text: #93b8ff;
+  --primary-soft: #24385f;
+  --danger: #ff8a80;
 }
 
 * {

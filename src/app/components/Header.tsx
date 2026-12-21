@@ -4,6 +4,7 @@ import { logout } from "@/app/actions";
 import { getCurrentUser } from "@/app/lib/data";
 import styles from "./Header.module.css";
 import { NavLinks } from "./NavLinks";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
   return (
@@ -13,9 +14,12 @@ export function Header() {
           오피스 예약
         </Link>
         <NavLinks />
-        <Suspense>
-          <UserMenu />
-        </Suspense>
+        <div className={styles.right}>
+          <ThemeToggle />
+          <Suspense>
+            <UserMenu />
+          </Suspense>
+        </div>
       </div>
     </header>
   );
