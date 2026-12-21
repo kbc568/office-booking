@@ -75,6 +75,7 @@ export async function Timeline({
       )}
       <div className={styles.board}>
         <div className={`${styles.row} ${styles.head}`}>
+          <span className={styles.name} />
           {HOURS.map((h, i) => (
             <span
               key={h}
