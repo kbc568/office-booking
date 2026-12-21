@@ -17,6 +17,9 @@
   font-size: 17px;
   text-align: center;
 }
+.weekend {
+  color: var(--danger);
+}
 .legend {
   display: flex;
   gap: 16px;
@@ -127,16 +130,16 @@
   background: var(--line);
   color: var(--text-sub);
 }
-.cancelForm {
+.cancelBox {
   min-width: 0;
 }
-.cancelForm .mine {
+.cancelBox .mine {
   display: block;
   width: calc(100% - 4px);
   border: 0;
   cursor: pointer;
 }
-.cancelForm .mine:hover {
+.cancelBox .mine:hover {
   background: var(--primary-hover);
 }
 
@@ -161,8 +164,30 @@
   font-size: 18px;
   line-height: 1.4;
 }
+.lengths {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.lengths button[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
 .actions {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 96px repeat(18, 44px);
+    min-width: 888px;
+  }
+  .name {
+    padding-left: 12px;
+    font-size: 13px;
+  }
 }

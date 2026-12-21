@@ -108,6 +108,14 @@ select {
   background: var(--primary-hover);
 }
 
+.btn-danger {
+  border-color: #c62828;
+  background: #c62828;
+  color: #fff;
+}
+.btn-danger:hover {
+  background: #a61f1f;
+}
 .field {
   display: grid;
   gap: 6px;
@@ -137,4 +145,11 @@ select {
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
 }

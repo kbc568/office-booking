@@ -9,6 +9,8 @@ import {
   OPEN,
   toColumn,
   todayKst,
+  isWeekend,
+  formatRange,
 } from "@/app/lib/time";
 import { CancelButton } from "./CancelButton";
 import { SlotButtons } from "./SlotButtons";
@@ -41,7 +43,11 @@ export async function Timeline({
           >
             ‹
           </Link>
-          <strong className={styles.date}>{formatDay(date)}</strong>
+          <strong
+            className={`${styles.date} ${isWeekend(date) ? styles.weekend : ""}`}
+          >
+            {formatDay(date)}
+          </strong>
           <Link
             className="btn"
             href={`/?date=${addDays(date, 1)}`}
@@ -100,6 +106,8 @@ export async function Timeline({
                     <CancelButton
                       key={v.id}
                       id={v.id}
+                      name={r.name}
+                      when={formatRange(v.starts_at, v.ends_at)}
                       gridColumn={gridColumn}
                     />
                   );

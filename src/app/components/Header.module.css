@@ -42,3 +42,25 @@
   color: var(--text-sub);
   font-size: 14px;
 }
+
+/* Mobile */
+@media (max-width: 640px) {
+  .header {
+    margin-bottom: 24px;
+  }
+  .inner {
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding-top: 10px;
+  }
+  .nav {
+    order: 1;
+    width: 100%;
+  }
+  .navLink {
+    min-height: 44px;
+  }
+  .user span {
+    display: none;
+  }
+}

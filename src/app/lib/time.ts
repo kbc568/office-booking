@@ -84,3 +84,9 @@ export function formatRange(startsAt: string, endsAt: string) {
   const start = new Date(startsAt);
   return `${dayFormat.format(start)} ${timeFormat.format(start)}~${timeFormat.format(new Date(endsAt))}`;
 }
+
+export function isWeekend(date: string) {
+  const dow = new Date(`${date}T00:00:00Z`).getUTCDay();
+
+  return dow === 0 || dow === 6;
+}

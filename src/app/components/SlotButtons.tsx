@@ -71,27 +71,35 @@ function ReserveForm({ resource, date, selected, onClose }: FormProps) {
     { message: "" },
   );
 
+  const [length, setLength] = useState(1);
+
   return (
     <form action={formAction} className={styles.form}>
       <div>
         <h2>{resource.name}</h2>
         <p className="sub">
-          {formatDay(date)} {slotLabel(selected.slot)}부터
+          {formatDay(date)} {slotLabel(selected.slot)}~
+          {slotLabel(selected.slot + length)}
         </p>
       </div>
       <input type="hidden" name="date" value={date} />
       <input type="hidden" name="resourceId" value={resource.id} />
       <input type="hidden" name="slot" value={selected.slot} />
-      <label className="field">
-        이용 시간
-        <select name="length">
-          {LENGTHS.filter((l) => l.value <= selected.max).map((l) => (
-            <option key={l.value} value={l.value}>
-              {l.label}
-            </option>
-          ))}
-        </select>
-      </label>
+      <input type="hidden" name="length" value={length} />
+      <div className={styles.lengths} role="group" aria-label="이용 시간">
+        {LENGTHS.map((l) => (
+          <button
+            key={l.value}
+            type="button"
+            className="btn"
+            aria-pressed={length === l.value}
+            disabled={l.value > selected.max}
+            onClick={() => setLength(l.value)}
+          >
+            {l.label}
+          </button>
+        ))}
+      </div>
       {state.message && (
         <p role="alert" className="error">
           {state.message}

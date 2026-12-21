@@ -23,6 +23,25 @@ export async function login(
   redirect("/");
 }
 
+export async function demoLogin(
+  prevState: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const who = formData.get("who") === "b" ? "b" : "a";
+  const password =
+    who === "a" ? process.env.DEMO_A_PASSWORD : process.env.DEMO_B_PASSWORD;
+
+  if (!password) return { message: "데모 로그인이 준비되지 않았습니다." };
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword({
+    email: `demo-${who}@example.com`,
+    password,
+  });
+  if (error) return { message: "데모 로그인에 실패했습니다." };
+  redirect("/");
+}
+
 export async function logout() {
   const supabase = await createClient();
   await supabase.auth.signOut({ scope: "local" });

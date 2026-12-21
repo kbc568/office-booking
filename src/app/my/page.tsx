@@ -54,7 +54,11 @@ async function MyReservations() {
           {isPast(v.starts_at) ? (
             <span className="sub">이용 중</span>
           ) : (
-            <CancelButton id={v.id} label="취소" />
+            <CancelButton
+              id={v.id}
+              name={names.get(v.resource_id) ?? ""}
+              when={formatRange(v.starts_at, v.ends_at)}
+            />
           )}
         </li>
       ))}

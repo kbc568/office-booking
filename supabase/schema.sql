@@ -48,3 +48,29 @@ exclude using gist (
   resource_id with =,
   tstzrange(starts_at, ends_at) with &&
 );
+
+
+-- =====================================================
+
+delete from public.reservations where true;
+
+insert into public.reservations (resource_id, user_id, starts_at, ends_at)
+select r.id, u.id,
+  ((now() at time zone 'Asia/Seoul')::date + n + t.s) at time zone 'Asia/Seoul',
+  ((now() at time zone 'Asia/Seoul')::date + n + t.e) at time zone 'Asia/Seoul'
+from generate_series(0, 6) as n
+cross join (values
+  ('회의실 A',   'demo-a@example.com', time '10:00', time '11:00'),
+  ('회의실 A',   'demo-b@example.com', time '14:00', time '16:00'),
+  ('회의실 B',   'demo-b@example.com', time '09:30', time '10:30'),
+  ('빔프로젝터', 'demo-a@example.com', time '15:00', time '15:30')
+) as t (name, email, s, e)
+join public.resources r on r.name = t.name
+join auth.users u on u.email = t.email;
+
+
+create extension if not exists pg_cron;
+
+select cron.schedule('reset-demo', '0 15 * * *', $$
+  -- 여기에 8번 SQL 전체
+$$);
