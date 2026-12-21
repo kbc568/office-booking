@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { getCurrentUser, getReservations, getResources } from "@/app/lib/data";
 import {
   addDays,
@@ -21,6 +22,7 @@ const HOURS = Array.from({ length: CLOSE - OPEN }, (_, i) => OPEN + i);
 export async function Timeline({
   searchParams,
 }: Pick<PageProps<"/">, "searchParams">) {
+  await connection(); // 오늘 날짜는 미리 그려 두면 안 되므로 실제 요청 때 정한다
   const { date: raw } = await searchParams;
   const date =
     typeof raw === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw)
